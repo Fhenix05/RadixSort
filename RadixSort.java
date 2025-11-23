@@ -17,7 +17,7 @@ public class RadixSort {
         br.close();
         return numbers;
     }
-
+    
     public static void radixSort(List<Integer> arr) {
         int max = Collections.max(arr);
         for (int exp = 1; max / exp > 0; exp *= 10) {
@@ -47,6 +47,36 @@ public class RadixSort {
 
         for (int i = 0; i < n; i++) {
             arr.set(i, output[i]);
+        }
+    }
+    
+    public static void writeNumbers(String outputPath, List<Integer> numbers) throws IOException {
+        BufferedWriter bw = new BufferedWriter(new FileWriter(outputPath));
+        for (int n : numbers) {
+            bw.write(n + "\n");
+        }
+        bw.close();
+    }
+
+    public static void main(String[] args) {
+        try {
+            Scanner scanner = new Scanner(System.in);
+
+            // Pedir ruta del archivo de entrada
+            System.out.print("Ingresa la ruta del archivo de entrada: ");
+            String input = scanner.nextLine();
+
+            // Pedir ruta del archivo de salida
+            System.out.print("Ingresa la ruta donde quieres guardar el archivo ordenado: ");
+            String output = scanner.nextLine();
+
+            List<Integer> nums = readNumbers(input);
+            radixSort(nums);
+            writeNumbers(output, nums);
+
+            System.out.println("Archivo ordenado generado correctamente en: " + output);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 }
