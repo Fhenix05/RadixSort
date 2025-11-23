@@ -48,5 +48,28 @@ public class RadixSort {
         for (int i = 0; i < n; i++) {
         arr.set(i, output[i]);
         }
+    }
+    // Commit 3: Guardar el nuevo archivo ordenado
+    public static void writeNumbers(String outputPath, List<Integer> numbers) throws IOException {
+        BufferedWriter bw = new BufferedWriter(new FileWriter(outputPath));
+        for (int n : numbers) {
+            bw.write(n + "\n");
+        }
+        bw.close();
+    }
+
+    public static void main(String[] args) {
+        try {
+            String input = "entrada.txt";
+            String output = "salida_ordenada.txt";
+
+            List<Integer> nums = readNumbers(input);
+            radixSort(nums);
+            writeNumbers(output, nums);
+
+            System.out.println("Archivo ordenado generado correctamente.");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }   
 }
